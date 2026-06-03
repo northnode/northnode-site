@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northnode Consulting</title>
+<meta name="description" content="Northnode is a British Columbia technology consultancy specialising in real-time systems, immersive simulation, and applied AI. Principal: Colin O'Connor, Co-Founder & CTO of PrecisionOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@400;500;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ECEAE6;
+  --bg-alt: #E4E1DB;
+  --surface: #E8E5DF;
+  --text: #1B1A18;
+  --text-muted: #5C5852;
+  --rule: #D3CFC8;
+  --accent: #BF5430;
+  --accent-dark: #9E4426;
+  --on-accent: #FAF7F2;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Syne', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4rem;
+  background: rgba(236, 234, 230, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.nav-logo {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.nav-link {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-link:hover { color: var(--text); }
+
+.nav-cta {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background: var(--accent);
+  text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 0.5px solid var(--rule);
+  padding-top: 5rem;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 4rem;
+  border-right: 0.5px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-number {
+  position: absolute;
+  bottom: -2rem;
+  left: -1rem;
+  font-family: var(--serif);
+  font-size: clamp(14rem, 22vw, 22rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 0.5px var(--rule);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero-left-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-headline {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+
+.hero-headline em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hero-body {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 40ch;
+  line-height: 1.85;
+  margin-bottom: 3rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.btn-primary {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background: var(--accent);
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--rule);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover { color: var(--text); border-color: var(--text-muted); }
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5rem 4rem;
+}
+
+.hero-principal {
+  background: #F4F2EE;
+  border: 0.5px solid var(--rule);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.principal-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.principal-name {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+  line-height: 1.1;
+}
+
+.principal-title {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.5rem;
+}
+
+.principal-bio {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+
+.hero-stat {
+  padding: 1.75rem 1.5rem;
+  border: 0.5px solid var(--rule);
+  border-right: none;
+}
+
+.hero-stat:last-child { border-right: 0.5px solid var(--rule); }
+
+.stat-num {
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.stat-desc {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+/* SECTION SHARED */
+section { padding: 7rem 4rem; }
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-headline {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-top: 0.75rem;
+}
+
+.section-headline em { font-style: italic; font-weight: 700; color: var(--accent); }
+
+/* SERVICES */
+.services {
+  background: var(--bg-alt);
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+.service-item {
+  padding: 3rem;
+  border: 0.5px solid var(--rule);
+  border-top: none;
+  border-left: none;
+  transition: background 0.2s;
+}
+
+.service-item:hover { background: rgba(191, 84, 48, 0.06); }
+
+.service-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
+}
+
+.service-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.85rem;
+  line-height: 1.2;
+}
+
+.service-body {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* TRACK RECORD */
+.track {
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.track-item {
+  display: grid;
+  grid-template-columns: 10rem 1fr 1fr;
+  gap: 3rem;
+  padding: 2.5rem 0;
+  border-bottom: 0.5px solid var(--rule);
+  align-items: start;
+}
+
+.track-item:last-child { border-bottom: none; }
+
+.track-period {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  padding-top: 0.2rem;
+}
+
+.track-company {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.track-role {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.track-body {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.track-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border: 0.5px solid var(--rule);
+  padding: 0.3rem 0.7rem;
+}
+
+.tag-accent {
+  color: var(--accent);
+  border-color: var(--accent-dark);
+}
+
+/* CONTACT */
+.contact-section {
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.contact-headline {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.contact-body {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contact-link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-top: 0.5px solid var(--rule);
+  text-decoration: none;
+}
+
+.contact-link-item:last-child { border-bottom: 0.5px solid var(--rule); }
+
+.contact-link-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-link-value {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: opacity 0.2s;
+}
+
+.contact-link-item:hover .contact-link-value { opacity: 0.6; }
+
+.contact-arrow {
+  font-size: 1rem;
+  color: var(--accent);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.contact-link-item:hover .contact-arrow {
+  color: var(--text);
+  transform: translateX(5px);
+}
+
+/* FOOTER */
+footer {
+  padding: 1.75rem 4rem;
+  border-top: 0.5px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-alt);
+}
+
+.footer-logo {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.footer-logo span { color: var(--accent); }
+.footer-meta { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.04em; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.35s; }
+.d4 { animation-delay: 0.5s; }
+.d5 { animation-delay: 0.65s; }
+.d6 { animation-delay: 0.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { opacity: 1; animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 1.25rem 1.5rem; }
+  section { padding: 4rem 1.5rem; }
+  .hero { grid-template-columns: 1fr; padding-top: 4.5rem; }
+  .hero-left { padding: 3rem 1.5rem; border-right: none; border-bottom: 0.5px solid var(--rule); }
+  .hero-right { padding: 3rem 1.5rem; }
+  .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-item { border-left: none; }
+  .track-item { grid-template-columns: 1fr; gap: 1rem; }
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">north<span>node</span></a>
+  <div class="nav-right">
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#track" class="nav-link">Track record</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-number" aria-hidden="true">N</div>
+    <div class="hero-left-content">
+      <div class="hero-eyebrow fade-up d1">Technology Consultancy &nbsp;·&nbsp; Vancouver, BC</div>
+      <h1 class="hero-headline fade-up d2">
+        Hard problems.<br><em>Built to last.</em>
+      </h1>
+      <p class="hero-body fade-up d3">
+        Northnode is a senior technology consultancy specialising in real-time systems, immersive simulation, and applied AI. We bring 30 years of shipping performance-critical software to bear on complex engineering challenges.
+      </p>
+      <div class="hero-actions fade-up d4">
+        <a href="#contact" class="btn-primary">Start a conversation</a>
+        <a href="#services" class="btn-secondary">What we do</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-principal fade-up d4">
+      <div class="principal-label">Principal</div>
+      <div class="principal-name">Colin O'Connor</div>
+      <div class="principal-title">Co-Founder &amp; CTO, PrecisionOS &nbsp;·&nbsp; BC CTO of the Year</div>
+      <p class="principal-bio">
+        Thirty years building systems that perform under hard constraints — from multi-platform rendering engines at EA and United Front Games, to the medical-grade VR simulation platform at PrecisionOS now deployed across 60+ countries and peer-reviewed in JAMA Network Open. That foundation informs every Northnode engagement: architecture that holds up as products and teams grow, AI that works in production, and simulation systems that meet clinical and institutional standards.
+      </p>
+    </div>
+    <div class="hero-stats fade-up d5">
+      <div class="hero-stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-desc">Years shipping production systems</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">60+</div>
+        <div class="stat-desc">Countries — PrecisionOS deployed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">JAMA</div>
+        <div class="stat-desc">Peer-reviewed clinical validation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-label">What we do</div>
+      <h2 class="section-headline">Where Northnode<br><em>adds the most value</em></h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">[ 01 ]</div>
+      <div class="service-title">Real-time Systems Architecture</div>
+      <p class="service-body">Design and build of performance-critical software — rendering engines, simulation frameworks, multi-threaded pipelines. Systems designed from the start to run reliably at scale, across diverse hardware targets, without accumulating architectural debt.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">[ 02 ]</div>
+      <div class="service-title">Immersive Simulation &amp; XR</div>
+      <p class="service-body">From concept to deployment for VR, AR, and mixed reality platforms. Deep experience with Unreal Engine, procedural content generation, CT-to-VR pipelines, and mobile XR architectures that deliver high fidelity on constrained hardware.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">[ 03 ]</div>
+      <div class="service-title">Applied AI Integration</div>
+      <p class="service-body">Production AI systems that work — voice-to-voice conversational agents, automated instructional pipelines, learner-context systems, and AI assistants grounded in real-world usage data. Practical focus on what ships and performs reliably, not what demos well.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">[ 04 ]</div>
+      <div class="service-title">Engineering Leadership &amp; CTO Advisory</div>
+      <p class="service-body">Technical leadership for companies scaling their engineering organisations — team structure, hiring, core framework decisions, and long-lived platform architecture. Advisory for founders and CTOs navigating complex product and engineering inflection points.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK RECORD -->
+<section class="track" id="track">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Track record</div>
+      <h2 class="section-headline">30 years of<br><em>shipped systems</em></h2>
+    </div>
+  </div>
+  <div class="track-list">
+
+    <div class="track-item">
+      <div class="track-period">2017 — Present</div>
+      <div>
+        <div class="track-company">PrecisionOS Technology</div>
+        <div class="track-role">Co-Founder / CTO</div>
+        <p class="track-body">Architected a medical-grade VR surgical training platform from first principles — procedural simulation of bone and soft tissue, CT-to-VR pipelines, and a mobile VR architecture delivering high-fidelity simulation on the Oculus Quest. Built Delphi, a voice-to-voice conversational AI mentor embedded in XR, and an AI-powered surgical preparation assistant synthesising simulation data, instructional media, and real-world resident usage patterns.</p>
+      </div>
+      <div class="track-tags">
+        <span class="tag tag-accent">Unreal Engine</span>
+        <span class="tag tag-accent">Medical-grade VR</span>
+        <span class="tag tag-accent">Applied AI</span>
+        <span class="tag">60+ Countries</span>
+        <span class="tag">JAMA Peer Review</span>
+        <span class="tag">BC CTO of the Year</span>
+      </div>
+    </div>
+
+    <div class="track-item">
+      <div class="track-period">2007 — 2016</div>
+      <div>
+        <div class="track-company">United Front Games</div>
+        <div class="track-role">Co-Founder / Technical Director</div>
+        <p class="track-body">Co-founded a studio that grew to 280 people. Led the team that built a multi-platform rendering engine from scratch — deferred rendering, HDR, global illumination, physically-based shading, heavily multi-threaded across PS3, Xbox 360, PS4, Xbox One, and PC. Shipped Sleeping Dogs, Sleeping Dogs Definitive Edition, Disney Infinity: Marvel Battle Grounds, and Triad Wars.</p>
+      </div>
+      <div class="track-tags">
+        <span class="tag tag-accent">Custom Rendering Engine</span>
+        <span class="tag tag-accent">Multi-platform</span>
+        <span class="tag">PS3 / PS4</span>
+        <span class="tag">Xbox 360 / One</span>
+        <span class="tag">PC</span>
+        <span class="tag">280-person studio</span>
+      </div>
+    </div>
+
+    <div class="track-item">
+      <div class="track-period">2002 — 2007</div>
+      <div>
+        <div class="track-company">Electronic Arts</div>
+        <div class="track-role">Senior Software Engineer — Rendering Lead</div>
+        <p class="track-body">Rendering lead across Need for Speed Most Wanted, Carbon, and ProStreet — shipping across Xbox, Xbox 360, PS2, PS3, PC, and Wii. Award recognition for outstanding real-time visuals.</p>
+      </div>
+      <div class="track-tags">
+        <span class="tag tag-accent">Real-time Rendering</span>
+        <span class="tag">Need for Speed</span>
+        <span class="tag">Outstanding Visuals Award</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-headline">Let's talk about what you're building.</h2>
+      <p class="contact-body">
+        Northnode takes a small number of engagements at a time. If you're working on a hard problem in real-time systems, simulation, or applied AI — reach out on LinkedIn. No forms, no intermediaries.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/colin-o-connor-nz/" class="contact-link-item" target="_blank" rel="noopener">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">colin-o-connor-nz</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://precisionostech.com" class="contact-link-item" target="_blank" rel="noopener">
+        <span class="contact-link-label">PrecisionOS</span>
+        <span class="contact-link-value">precisionostech.com</span>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">north<span>node</span></div>
+  <div class="footer-meta">&copy; 2026 Northnode Consulting. Vancouver, BC, Canada.</div>
+</footer>
+
+</body>
+</html>
