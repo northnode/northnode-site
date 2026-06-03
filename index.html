@@ -33,11 +33,12 @@
   --mono: 'DM Mono', monospace;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   background: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
   font-family: var(--sans);
   font-weight: 400;
   line-height: 1.7;
@@ -584,7 +585,7 @@ footer {
 @media (max-width: 960px) {
   nav { padding: 1.25rem 1.5rem; }
   section { padding: 4rem 1.5rem; }
-  .hero { grid-template-columns: 1fr; padding-top: 4.5rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 4.5rem; }
   .hero-left { padding: 3rem 1.5rem; border-right: none; border-bottom: 0.5px solid var(--rule); }
   .hero-right { padding: 3rem 1.5rem; }
   .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
@@ -593,6 +594,15 @@ footer {
   .track-item { grid-template-columns: 1fr; gap: 1rem; }
   .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
   footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+}
+
+@media (max-width: 700px) {
+  /* Mobile nav: logo + CTA only; the page is short enough to scroll */
+  .nav-link { display: none; }
+  /* Keep the 3-up stats band but let it fit narrow screens */
+  .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-stat { padding: 1.25rem 0.6rem; }
+  .stat-num { font-size: 1.6rem; }
 }
 </style>
 </head>
@@ -631,7 +641,7 @@ footer {
     <div class="hero-principal fade-up d4">
       <div class="principal-label">Principal</div>
       <div class="principal-name">Colin O'Connor</div>
-      <div class="principal-title">Co-Founder &amp; CTO, PrecisionOS &nbsp;·&nbsp; BC CTO of the Year</div>
+      <div class="principal-title">Co-Founder &amp; CTO, PrecisionOS<br>BC CTO of the Year</div>
       <p class="principal-bio">
         Thirty years building systems that perform under hard constraints — from multi-platform rendering engines at EA and United Front Games, to the medical-grade VR simulation platform at PrecisionOS now deployed across 60+ countries and peer-reviewed in JAMA Network Open. That foundation informs every Northnode engagement: architecture that holds up as products and teams grow, AI that works in production, and simulation systems that meet clinical and institutional standards.
       </p>
