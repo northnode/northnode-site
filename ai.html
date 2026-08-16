@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI &amp; LLM Systems — Northnode Consulting</title>
+<meta name="description" content="How Northnode builds production LLM systems for high-consequence domains — multi-provider model routing, composable prompts, concept-structured retrieval, real-time voice agents, and evaluation that measures rather than guesses.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#BF5430">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@400;500;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">north<span>node</span></a>
+  <div class="nav-right">
+    <a href="/#services" class="nav-link">Services</a>
+    <a href="/#track" class="nav-link">Track record</a>
+    <a href="/#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero" id="top">
+  <div class="hero-number" aria-hidden="true">N</div>
+  <div class="page-hero-content">
+    <div class="hero-eyebrow fade-up d1">Selected work &nbsp;·&nbsp; Applied AI</div>
+    <h1 class="page-headline fade-up d2">
+      The model is<br><em>the easy part.</em>
+    </h1>
+    <p class="page-lede fade-up d3">
+      Northnode built and runs <strong>Delphi</strong>, the production AI assistant inside the PrecisionOS VR
+      surgical training platform. Not a chatbot bolted onto a product — one assistant across three surfaces:
+      a mobile chat client, a spoken agent inside the headset, and automated performance assessment, backed by
+      a purpose-built retrieval corpus, a memory system, and an evaluation harness. Everything below is shipped
+      and serving surgeons, residents, and medical students.
+    </p>
+
+    <div class="metrics fade-up d4">
+      <div class="metric">
+        <div class="metric-num">1,800+</div>
+        <div class="metric-desc">Voice sessions in VR, from 350+ clinicians</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">6,500+</div>
+        <div class="metric-desc">Chat messages across 1,700+ conversations</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">2,900+</div>
+        <div class="metric-desc">AI assessment reports from real sessions</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">700+</div>
+        <div class="metric-desc">Documents in the clinical retrieval corpus</div>
+      </div>
+    </div>
+    <p class="metrics-note fade-up d5">
+      In production since January 2025 · 900+ medical institutions on the platform
+    </p>
+  </div>
+</section>
+
+<!-- DETAIL -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">How it's built</div>
+      <h2 class="section-headline">Decisions that<br><em>determined whether it worked</em></h2>
+    </div>
+  </div>
+
+  <div class="ai-list">
+
+    <div class="ai-item">
+      <div class="ai-num">[ 01 ]</div>
+      <div>
+        <div class="ai-title">One workload, one model</div>
+        <p class="ai-body">Different jobs want different models. Deciding which tools a question needs is fast, cheap work that never writes prose. A streamed answer to a surgeon wants quality. An overnight assessment report wants heavy reasoning and doesn't care about latency.</p>
+        <p class="ai-body">The platform runs on a provider-neutral abstraction, so each workload sits on the model that suits it — Anthropic Claude and OpenAI models side by side, chosen on latency and quality rather than locked in by the code. Moving a workload between them is a configuration change, not a rewrite.</p>
+        <p class="ai-body">Choosing the model per workload rather than per product is the single biggest lever on spend, and the abstraction is what makes it a one-line change instead of a migration.</p>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 02 ]</div>
+      <div>
+        <div class="ai-title">Prompts that assemble themselves</div>
+        <p class="ai-body">A single large system prompt holding every rule for every capability doesn't hold up. Rules bleed across domains — the model applies product-catalogue formatting to a pure anatomy question — and context is spent on rules that don't apply to the question asked.</p>
+        <p class="ai-body">So the prompt is assembled per request. A fast model decides which tools the question needs, the tools run, and only the domain rules relevant to what actually ran are injected before the answer is generated. Answers stop inheriting rules from unrelated domains, and adding a new capability becomes dropping in a prompt module and a mapping rather than editing a monolith.</p>
+        <p class="ai-body">The prompt also adapts to who is asking — role, institution, and an inferred experience level drive terminology and depth, so a first-year resident and a practising surgeon get different registers of the same answer. Where that signal is genuinely absent, the model is instructed to ask once rather than guess.</p>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 03 ]</div>
+      <div>
+        <div class="ai-title">Tools, and what the model is allowed to see</div>
+        <p class="ai-body">Around fifteen tools spanning catalogue search, per-user training telemetry, progress, video, knowledge retrieval, memory, and an admin-only analytics set. Three principles we now build in by default:</p>
+        <ul class="ai-points">
+          <li><strong>Gate capability at the schema, not in the prompt.</strong> A user without an entitlement never sees those tools and never sees the prompt text describing them. Asking a model nicely not to use something is not access control.</li>
+          <li><strong>Scope results inside the tool, not after.</strong> Content a user isn't entitled to never enters the context window in the first place.</li>
+          <li><strong>Never show a surgeon a leaked internal.</strong> Models occasionally emit raw tool-call syntax as visible text; that's stripped and logged rather than rendered. Tool progress surfaces as real status instead of a spinner.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 04 ]</div>
+      <div>
+        <div class="ai-title">Retrieval built around concepts, not page breaks</div>
+        <p class="ai-body">Standard RAG chunks documents on page boundaries, which cuts straight through clinical reasoning. We built a pipeline that restructures licensed source material around clinical concepts — surgical approaches, anatomical structures, danger zones, decision logic — so a retrieval unit matches the shape of the question a trainee actually asks. The corpus runs to over 700 generated documents across seven content types, with 2,200+ figures extracted from source material.</p>
+        <ul class="ai-points">
+          <li><strong>Hybrid search.</strong> Vector and keyword retrieval merged, because pure vector search kept missing exact anatomical and device terminology.</li>
+          <li><strong>Relationship expansion without a graph database.</strong> Documents declare their related concepts and those are pulled alongside a primary hit — most of what teams stand up GraphRAG to get, at a fraction of the infrastructure.</li>
+          <li><strong>Synthesised retrieval units.</strong> Comparison tables, decision trees, and pre-op checklists that don't exist in the source text — flagged as synthesised, never passed off as sourced.</li>
+          <li><strong>Human sign-off is non-negotiable.</strong> Automated screening handles consistency, completeness, and format; clinical accuracy is signed off by physicians. We ruled out LLM-based validation of clinical content deliberately. Figures are extracted from source, never generated, and every clinical claim stays traceable to its origin.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 05 ]</div>
+      <div>
+        <div class="ai-title">A voice agent that speaks from what happened</div>
+        <p class="ai-body">Delphi also runs as a spoken assistant inside the headset, spanning the session API, a real-time audio bridge, and the game engine client. Two problems worth naming:</p>
+        <ul class="ai-points">
+          <li><strong>Wake-word interaction.</strong> In a headset with an open mic, a conventionally configured voice agent answers everything — including the user talking to someone else in the room. Voice detection stays on, automatic response goes off, and the agent replies only when addressed by name, then holds a short follow-up window so requests can be chained. Rolled out per application, so existing behaviour was provably unaffected.</li>
+          <li><strong>Action before narration.</strong> The agent can drive the simulation — grab an instrument, start a tutorial, move the imaging equipment. Naively, the model narrates the action it intends; then the action fails, and the assistant has just lied to a trainee. Stateful actions fire first, the automatic spoken reply is suppressed, and the engine's real runtime outcome is what triggers the response. The assistant speaks from what happened, not from what it asked for.</li>
+        </ul>
+        <p class="ai-body">Per-application prompts with live session context are injected at launch, so content authors change behaviour without a deploy.</p>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 06 ]</div>
+      <div>
+        <div class="ai-title">Memory with a clear owner</div>
+        <p class="ai-body">Per-user memory splits into two zones with strict ownership, so two writers never fight over the same fact. Derived zones belong to a scheduled aggregation over training telemetry — volume, categories practised, competency signals mapped to the relevant accreditation framework. The asserted zone belongs to the user and the model, written only after the user explicitly states or confirms something.</p>
+        <p class="ai-body">The rules matter as much as the schema: never save a guess as confirmed, never store patient-identifying information, and reuse a stable key when updating a fact so corrections replace rather than stack into contradictions. Acknowledge a save once, naturally, and never otherwise narrate the memory system at the user.</p>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 07 ]</div>
+      <div>
+        <div class="ai-title">Coaching, generated</div>
+        <p class="ai-body">After a VR training session the platform produces a structured coaching report on a heavy reasoning model — what went well, what went wrong, cognitive coaching, and ranked practice recommendations — returned as schema-constrained output and rendered to both the mobile app and email. Nearly three thousand have been generated from real sessions.</p>
+        <p class="ai-body">Clinical educators author the per-module assessment context themselves in an internal admin tool, so tuning how the system assesses a procedure doesn't require an engineer or a deploy. Tone calibration was the hard part and took real iteration: a critical safety error must be stated plainly and must gate progression, while a strong session shouldn't receive manufactured criticism.</p>
+      </div>
+    </div>
+
+    <div class="ai-item">
+      <div class="ai-num">[ 08 ]</div>
+      <div>
+        <div class="ai-title">Measured, not vibed</div>
+        <p class="ai-body">A response depends on which prompt modules were in context, and that's decided at runtime by tool routing — so a test result is meaningless unless you record the routing path that produced it. A rule placed in the always-loaded core prompt was still being leaked past in roughly a third of runs until the same rule was also placed in the module that loads closest to generation. That is not a thing you find by reading the output and nodding.</p>
+        <ul class="ai-points">
+          <li><strong>An A/B harness</strong> that runs the live pipeline against prompt versions from either the working tree or an earlier revision, with forced tool paths and repeat sampling, so a prompt change can be measured instead of asserted.</li>
+          <li><strong>A weekly self-analysis pass</strong> over recent conversations — engagement, drop-off, tool calls that returned nothing, latency outliers, negative feedback — producing ranked prompt-improvement recommendations.</li>
+          <li><strong>A closed feedback loop.</strong> In-product thumbs up/down with comments; negative feedback automatically opens a ticket with the full rendered conversation attached.</li>
+          <li><strong>Cost visibility.</strong> Per-feature LLM spend is tracked daily rather than discovered on an invoice.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TAKEAWAY -->
+<section class="takeaway">
+  <div class="section-header">
+    <div>
+      <div class="section-label">What we take from this</div>
+    </div>
+  </div>
+  <p class="takeaway-body">
+    In a clinical setting, a confidently wrong answer is worse than no answer — and
+    <em>almost every design decision here comes back to that.</em>
+  </p>
+  <div class="stack">
+    <div class="stack-label">Stack</div>
+    <div class="stack-tags">
+      <span class="tag tag-accent">Python</span>
+      <span class="tag tag-accent">Anthropic Claude</span>
+      <span class="tag tag-accent">OpenAI GPT &amp; Realtime API</span>
+      <span class="tag">Azure Functions</span>
+      <span class="tag">MongoDB Atlas Vector Search</span>
+      <span class="tag">Azure Document Intelligence</span>
+      <span class="tag">Azure Blob Storage</span>
+      <span class="tag">Agora RTC</span>
+      <span class="tag">Unreal Engine 5</span>
+      <span class="tag">Next.js</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-headline">Building something that can't afford to be wrong?</h2>
+      <p class="contact-body">
+        Northnode takes a small number of engagements at a time. If you're putting an LLM somewhere the cost of
+        a confident mistake is real — reach out on LinkedIn. No forms, no intermediaries.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/colin-o-connor-nz/" class="contact-link-item" target="_blank" rel="noopener">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">colin-o-connor-nz</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="/" class="contact-link-item">
+        <span class="contact-link-label">Back to</span>
+        <span class="contact-link-value">northnode.ca</span>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">north<span>node</span></div>
+  <div class="footer-meta">&copy; 2026 Northnode Consulting. Vancouver, BC, Canada.</div>
+</footer>
+
+</body>
+</html>

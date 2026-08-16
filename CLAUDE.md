@@ -4,9 +4,14 @@ Guidance for Claude Code working in this repo.
 
 ## What this is
 
-The Northnode Consulting marketing site — **one static page**, [index.html](index.html), with all
-CSS inlined in a `<style>` block. No framework, no build step, no dependencies, no JS bundler.
-Edit `index.html` directly. Keep it a single self-contained file unless there's a clear reason to split.
+The Northnode Consulting marketing site — two static pages, [index.html](index.html) (the landing page)
+and [ai.html](ai.html) (an applied-AI deep dive linked from service card 03), sharing
+[site.css](site.css). No framework, no build step, no dependencies, no JS bundler. Edit the HTML
+directly. Resist adding more pages; the shared stylesheet exists so the two that exist can't drift.
+
+Source notes for the AI page live in `ai-experience.md`, which is **gitignored on purpose** — the repo
+root is the deploy root, so anything committed is served publicly. Site copy is deliberately written
+at a higher level than that document.
 
 Live at **https://www.northnode.ca** (Azure Static Web Apps).
 
